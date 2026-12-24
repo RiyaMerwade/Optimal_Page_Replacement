@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optimal Page Replacement Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="#home">OPTIMAL <span>SIMULATOR</span></a>
+    <div class="nav-links">
+      <a href="#home">Home</a><a href="#learn">About</a><a href="#setup">Input</a>
+      <a href="#simulation">Simulation</a><a href="#results">Results</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">OPERATING SYSTEMS · MEMORY MANAGEMENT</span>
+        <h1>Optimal Page Replacement <span>Simulator</span></h1>
+        <p>Enter a page reference string and number of frames. Watch the Optimal Page Replacement algorithm replace the page whose next use is farthest in the future whenever a page fault occurs.</p>
+      </div>
+      <div class="hero-facts">
+        <div><small>Replacement rule</small><b>Farthest future use</b></div>
+        <div><small>Page hit</small><b>Page already in frame</b></div>
+        <div><small>Page fault</small><b>Page is not in frame</b></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="learn-section" id="learn">
+      <div class="section-heading">
+        <div><span class="eyebrow">CONCEPT GUIDE</span><h2>How Optimal Page Replacement Works</h2>
+          <p>Look ahead in the reference string to see which page will be needed farthest in the future.</p></div>
+      </div>
+      <div class="learn-grid">
+        <article class="panel walkthrough">
+          <div class="panel-title"><h3>📘 Optimal walkthrough</h3><span class="pill" id="lessonCounter">Step 1 of 7</span></div>
+          <div class="progress-track"><div id="lessonProgress"></div></div>
+          <div class="lesson-content">
+            <div class="lesson-copy">
+              <span class="step-tag" id="lessonTag">REFERENCE</span>
+              <h4 id="lessonTitle">Read the next page in the reference string.</h4>
+              <p id="lessonText">The operating system checks whether the requested page is already loaded in memory.</p>
+              <div class="note" id="lessonNote"><b>Remember:</b> Optimal replaces the page whose next use is farthest in the future.</div>
+            </div>
+            <div class="lesson-visual">
+              <div class="visual-caption"><span>Page reference</span><b id="lessonPage">Page 1</b></div>
+              <div class="reference-strip" id="lessonReferences">
+                <span class="current">1</span><span>2</span><span>3</span><span>4</span><span>2</span><span>1</span><span>5</span>
+              </div>
+              <div class="visual-caption frame-caption"><span>Memory frames</span><small id="lessonRuleLabel">Farthest future use</small></div>
+              <div class="lesson-frames" id="lessonFrames">
+                <div class="lesson-frame empty">Frame 1 <b>—</b></div>
+                <div class="lesson-frame empty">Frame 2 <b>—</b></div>
+                <div class="lesson-frame empty">Frame 3 <b>—</b></div>
+              </div>
+              <div class="lesson-outcome" id="lessonOutcome">Waiting for the first page…</div>
+            </div>
+          </div>
+          <div class="lesson-controls">
+            <button class="control-btn pale" id="lessonRestart">↺ Restart</button>
+            <div class="control-group">
+              <button class="control-btn pale" id="lessonPrev" aria-label="Previous step">←</button>
+              <button class="control-btn blue" id="lessonPlay">Ⅱ Pause</button>
+              <button class="control-btn pale" id="lessonNext" aria-label="Next step">→</button>
+            </div>
+          </div>
+          <p class="control-hint" id="lessonStatus" aria-live="polite">Playing automatically · Use the arrows to explore.</p>
+        </article>
+
+        <aside class="panel tradeoffs">
+          <div class="panel-title"><h3>⏱ Complexity &amp; Trade-offs</h3><span class="pill">AT A GLANCE</span></div>
+          <div class="complexity-grid">
+            <div class="complexity-card"><small>Time complexity</small><b>O(n × f)</b><span>Each fault may scan future references across frames</span></div>
+            <div class="complexity-card"><small>Space complexity</small><b>O(f)</b><span> f = number of frames</span></div>
+          </div>
+          <div class="trade-list">
+            <div class="trade good"><b>✓</b><span>Produces the minimum possible number of page faults.</span></div>
+            <div class="trade bad"><b>×</b><span>Requires knowledge of future page references.</span></div>
+            <div class="trade bad"><b>×</b><span>Not directly implementable in a real OS without future knowledge.</span></div>
+          </div>
+          <div class="why-box"><b>Why “Optimal Page Replacement”?</b><p>The page whose next use is farthest away (or never occurs again) is selected for replacement.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="input-grid" id="setup">
+      <article class="panel">
+        <div class="panel-title"><h3><span class="number">1</span> Page Reference String</h3><span class="pill">INPUT</span></div>
+        <label for="referenceInput">Enter page numbers separated by spaces or commas</label>
+        <textarea id="referenceInput" rows="3">1 2 3 4 2 1 5</textarea>
+        <p class="helper">Example: 1 2 3 4 2 1 5</p>
+      </article>
+      <article class="panel">
+        <div class="panel-title"><h3><span class="number">2</span> Number of Frames</h3><span class="pill">MEMORY</span></div>
+        <label for="frameCount">Available memory frames</label>
+        <input id="frameCount" type="number" min="1" max="10" value="3">
+        <div class="sample-row"><button class="small-btn" id="sampleBtn">Load sample</button><span>Choose between 1 and 10 frames.</span></div>
+      </article>
+    </section>
+
+    <section class="panel simulation-panel" id="simulation">
+      <div class="panel-title"><h3>🧠 Optimal Simulation</h3><span class="pill" id="simulationStatus">Not started</span></div>
+      <div class="simulation-controls">
+        <button class="control-btn blue" id="startBtn">▶ Start Simulation</button>
+        <button class="control-btn pale" id="nextBtn" disabled>Next Step →</button>
+        <button class="control-btn pale" id="autoBtn" disabled>⚡ Auto Play</button>
+        <button class="control-btn pale" id="resetBtn">↺ Reset</button>
+      </div>
+      <div class="sim-progress-row"><span id="simStepLabel">Step 0 / 0</span><div class="progress-track"><div id="simProgress"></div></div></div>
+      <div class="reference-area">
+        <h4>Page reference sequence</h4>
+        <div class="reference-sequence" id="referenceSequence"><span class="muted">Enter input and start the simulation.</span></div>
+      </div>
+      <div class="frames-area">
+        <div class="frames-heading"><h4>Memory frames</h4><span class="future-use order-key">Replacement rule: farthest next use</span></div>
+        <div class="frame-lanes" id="frameLanes"><p class="empty-message">Frames will appear here after you start.</p></div>
+      </div>
+      <div class="explanation" id="explanation" aria-live="polite">Press <b>Start Simulation</b> to begin.</div>
+    </section>
+
+    <section class="results-grid" id="results">
+      <article class="panel">
+        <div class="panel-title"><h3>📊 Results</h3></div>
+        <div class="stats">
+          <div class="stat"><small>Total references</small><b id="totalCount">0</b></div>
+          <div class="stat hit-stat"><small>Page hits</small><b id="hitCount">0</b></div>
+          <div class="stat fault-stat"><small>Page faults</small><b id="faultCount">0</b></div>
+          <div class="stat"><small>Hit ratio</small><b id="hitRatio">0%</b></div>
+          <div class="stat"><small>Fault ratio</small><b id="faultRatio">0%</b></div>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Step</th><th>Page</th><th>Frames after step</th><th>Result</th><th>Replaced page</th></tr></thead>
+            <tbody id="resultsBody"><tr><td colspan="5" class="muted">Simulation results will appear here.</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="panel">
+        <div class="panel-title"><h3>Hit vs Page Fault</h3></div>
+        <div class="chart" id="resultChart"><div class="chart-empty">Run the simulation to see the result chart.</div></div>
+        <div class="chart-legend"><span><i class="hit-dot"></i> Hit</span><span><i class="fault-dot"></i> Page fault</span></div>
+      </article>
+    </section>
+  </main>
+  <footer>Optimal Page Replacement Simulator · Operating Systems Project</footer>
+  <script src="script.js"></script>
+</body>
+</html>
